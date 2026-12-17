@@ -32,17 +32,16 @@ template <typename KeyType>
 struct LinearProber : public Prober<KeyType> {
 
     HASH_INDEX_T next()
-{
-    if(this->numProbes_ >= this->m_){
-        return this->npos;
+    {
+        // Complete the condition below that indicates failure
+        // to find the key or an empty slot
+        if(this->numProbes_ >= this->m_) {
+            return this->npos;
+        }
+        HASH_INDEX_T loc = (this->start_ + this->numProbes_) % this->m_;
+        this->numProbes_++;
+        return loc;
     }
-
-    HASH_INDEX_T loc =
-        (this->start_ + this->numProbes_ * dhstep_) % this->m_;
-
-    this->numProbes_++;
-    return loc;
-}
 };
 
 // To be completed
@@ -103,13 +102,13 @@ public:
     // To be completed
     HASH_INDEX_T next() 
     {
-      if(this->numProbes_>= this->m_){
-        return this->npos;
-      }
-      HASH_INDEX_T loc = (this->start + this->numProbes_) % this->m;
-      this->numProbes_++;
-      return loc;}
-
+        if(this->numProbes_ >= this->m_) {
+            return this->npos;
+        }
+        HASH_INDEX_T loc =
+            (this->start_ + this->numProbes_ * dhstep_) % this->m_;
+        this->numProbes_++;
+        return loc;
     }
 };
 
